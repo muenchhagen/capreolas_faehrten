@@ -125,6 +125,17 @@ footer {
   cursor: pointer;
 }
 
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo img {
+  height: 3rem;
+  width: auto;
+}
+
 /* ========== STARTSEITE ========== */
 body.home {
   background: url("../img/fluss_von_oben.jpg") center / cover no-repeat fixed;
