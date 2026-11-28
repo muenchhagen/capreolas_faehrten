@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kontakt</title>
+    <title>Aktuelle Touren – capreolas fährten</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body class="touren">
@@ -21,8 +21,9 @@
         ☰
       </button>
       <nav id="nav">
-        <a href="index.html">Aktuelles</a>
-        <a href="touren.html" aria-current="page">Touren</a>
+        <a href="index.html">Home</a>
+        <a href="touren.html" aria-current="page">Aktuelle Touren</a>
+        <a href="leistungen.html">Leistungen</a>
         <a href="ueber_mich.html">Über mich</a>
         <a href="faehrtenlesen.html">Fährtenlesen</a>
         <a href="kontakt.html">Kontakt</a>
@@ -30,15 +31,101 @@
     </header>
 
     <main>
-      <h1>Touren</h1>
-      <img
-        src="img/touren.jpg"
-        alt="Kurze Beschreibung des Bildes"
-        width="800"
-        height="533"
-      />
-      <h2>November 2026</h2>
-      <p>Kurs: Fährtenlesen 01.12.2026 - 8:00 Uhr</p>
+      <h1>Aktuelle Touren</h1>
+
+      <article class="karte">
+        <img
+          class="karte-bild"
+          src="img/Tour_Gruppe_2.JPG"
+          alt="Sechs Teilnehmende stehen auf sandigem Boden vor einem Waldrand"
+          width="800"
+          height="533"
+        />
+
+        <div class="karte-inhalt">
+          <p class="karte-label">Tagesexkursion</p>
+          <h2>„Fährtenlesen für Erwachsene“ im Sand der Bieselheide</h2>
+          <p>
+            Das Sandgebiet Bieselheide gehört zum ehemaligen Grenzstreifen der
+            Berliner Mauer. Am Rande eines Waldlebensraumes finden wir hier die
+            Spuren vieler heimischer Wildtierarten im Sand. Im angrenzenden
+            Waldrand lassen sich außerdem die Zeichen dieser Tiere finden.
+          </p>
+
+          <h3>Auf einen Blick</h3>
+          <dl class="infos">
+            <dt>Treffpunkt</dt>
+            <dd>
+              Bieselheide, der genaue Treffpunkt wird nach der Anmeldung per
+              E-Mail mitgeteilt
+              <!-- TODO: genauen Treffpunkt ergänzen -->
+            </dd>
+
+            <dt>Anreise</dt>
+            <dd>
+              S-Bahnhof Frohnau (S1), den Weg zum Treffpunkt erhältst du mit der
+              Anmeldebestätigung
+              <!-- TODO: Gehzeit/Wegbeschreibung ergänzen -->
+            </dd>
+
+            <dt>Dauer</dt>
+            <dd>ca. 6 Stunden (9:30 bis ca. 15:30 Uhr)</dd>
+
+            <dt>Preis</dt>
+            <dd>60&nbsp;€ pro Person</dd>
+
+            <dt>Teilnehmende</dt>
+            <dd>maximal 10 Personen</dd>
+
+            <dt>Mitbringen</dt>
+            <dd>Verpflegung, wetterfeste Kleidung, gutes Schuhwerk</dd>
+
+            <dt>Wetter</dt>
+            <dd>
+              Die Tour findet bei jedem Wetter statt. Bei Unwetter melde ich
+              mich vorab per E-Mail.
+              <!-- TODO: Absage-/Wetterregelung prüfen -->
+            </dd>
+          </dl>
+
+          <h3>Termine</h3>
+          <ul class="termine">
+            <li>
+              <time datetime="2026-12-12T09:30">
+                <span class="wochentag">Sa</span>
+                <span class="tag">12</span>
+                <span class="monat">Dez 2026</span>
+                <span class="uhr">9:30 Uhr</span>
+              </time>
+            </li>
+            <li>
+              <time datetime="2027-01-09T09:30">
+                <span class="wochentag">Sa</span>
+                <span class="tag">09</span>
+                <span class="monat">Jan 2027</span>
+                <span class="uhr">9:30 Uhr</span>
+              </time>
+            </li>
+            <li>
+              <time datetime="2027-01-24T09:30">
+                <span class="wochentag">So</span>
+                <span class="tag">24</span>
+                <span class="monat">Jan 2027</span>
+                <span class="uhr">9:30 Uhr</span>
+              </time>
+            </li>
+          </ul>
+
+          <p>
+            <!-- TODO: Mail-Adresse einrichten und hier eintragen -->
+            <a
+              class="button"
+              href="mailto:HIER-MAIL-EINTRAGEN?subject=Anmeldung%20Fährtenlesen"
+              >Per E-Mail anmelden <span aria-hidden="true">→</span></a
+            >
+          </p>
+        </div>
+      </article>
     </main>
 
     <footer class="site-footer">

@@ -1,4 +1,13 @@
-/* ========== SCHRIFT ========== */
+/*
+1. SCHRIFT          @font-face
+2. FARBEN           :root { Variablen }
+3. GRUNDLAGEN       body, main, h1–h3, img, ul (gilt überall)
+4. KOMPONENTEN      Header, Footer, Button, Untertitel/Portrait (mehrere Seiten)
+5. SEITEN           body.home, body.touren, ... (nur eine Seite)
+6. HANDY            @media am Ende
+*/
+
+/* ========== 1. SCHRIFT ========== */
 @font-face {
   font-family: "Cormorant Garamond";
   src: url("../fonts/Cormorant_Garamond/CormorantGaramond-VariableFont_wght.ttf")
@@ -17,7 +26,7 @@
   font-display: swap;
 }
 
-/* ========== FARBEN (hier ändern, gilt für die ganze Seite) ========== */
+/* ========== 2. FARBEN (hier ändern, gilt für die ganze Seite) ========== */
 :root {
   --hell: #f0e6d6;
   --sand: #b9a78f;
@@ -26,9 +35,10 @@
   --braun: #4a4036;
   --akzent: #c8863a;
   --akzent-dunkel: #8a4f1a;
+  --karte: #f8f2e8;
 }
 
-/* ========== GRUNDLAGEN ========== */
+/* ========== 3. GRUNDLAGEN ========== */
 * {
   box-sizing: border-box;
 }
@@ -66,18 +76,25 @@ h2 {
   font-size: 1.75rem;
 }
 
+h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.3rem;
+}
+
 img {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
-footer {
-  padding: 1rem;
-  text-align: center;
+main ul {
+  margin-top: 0.25rem;
+  padding-left: 1.2rem;
 }
 
-/* ========== HEADER ========== */
+/* ========== 4. KOMPONENTEN ========== */
+
+/* ----- Header ----- */
 .site-header {
   position: sticky;
   top: 0;
@@ -87,6 +104,7 @@ footer {
   align-items: center;
   padding: 2.5rem 5rem;
   background: var(--dunkel);
+  border-bottom: 3px solid var(--akzent);
 }
 
 .site-header a {
@@ -94,10 +112,18 @@ footer {
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   font-size: 2rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--akzent);
+}
+
+.logo img {
+  height: 3rem;
+  width: auto;
 }
 
 .site-header nav {
@@ -125,97 +151,12 @@ footer {
   cursor: pointer;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.logo img {
-  height: 3rem;
-  width: auto;
-}
-
-/* ========== STARTSEITE ========== */
-body.home {
-  background: url("../img/fluss_von_oben.jpg") center / cover no-repeat fixed;
-}
-
-body.home main {
-  max-width: none;
-  display: grid;
-  align-content: center; /* Überschrift vertikal mittig */
+/* ----- Footer ----- */
+footer {
+  padding: 1rem;
   text-align: center;
-  padding: 0 0 25vh; /* höherer Wert = Überschrift weiter oben */
 }
 
-body.home h1 {
-  margin: 0;
-  padding: 2rem 1rem;
-  background: #f0e6d6a4;
-  color: var(--dunkel);
-  font-size: clamp(2.5rem, 8vw, 5rem);
-}
-
-/* ========== ÜBER MICH ========== */
-.untertitel {
-  margin-top: -0.5rem;
-  font-size: 1.4rem;
-  font-style: italic;
-  color: var(--braun);
-}
-
-.portrait {
-  max-width: 22rem;
-  margin: 1.5rem 0;
-}
-
-h3 {
-  margin-bottom: 0.25rem;
-  font-size: 1.3rem;
-}
-
-main ul {
-  margin-top: 0.25rem;
-  padding-left: 1.2rem;
-}
-
-.zitate p {
-  font-style: italic;
-}
-
-/* ========== HANDY (alles bis 640 px Breite) ========== */
-@media (max-width: 640px) {
-  .site-header {
-    flex-wrap: wrap;
-    padding: 0.75rem 1rem;
-  }
-
-  .logo {
-    font-size: 1.5rem;
-  }
-
-  .nav-toggle {
-    display: block;
-  }
-
-  .site-header nav {
-    display: none;
-    flex-direction: column;
-    gap: 0;
-    width: 100%;
-  }
-
-  .site-header nav.open {
-    display: flex;
-  }
-
-  .site-header nav a {
-    padding: 0.75rem 0;
-  }
-}
-
-/* ========== FOOTER ========== */
 .site-footer {
   display: flex;
   justify-content: space-between;
@@ -249,10 +190,259 @@ main ul {
   opacity: 0.8;
 }
 
-.site-footer .credit {
-  opacity: 0.8;
-}
-
 .site-footer .credit a {
   text-decoration: underline;
+}
+
+/* ----- Button ----- */
+.button {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.55rem 1.4rem;
+  background: var(--dunkel);
+  color: var(--hell);
+  border: 2px solid var(--akzent);
+  border-radius: 999px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.button span {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: var(--hell);
+  color: var(--dunkel);
+  border-color: var(--dunkel);
+  transform: translateY(-2px);
+}
+
+.button:hover span,
+.button:focus-visible span {
+  transform: translateX(5px);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--hell);
+  outline-offset: 3px;
+}
+
+/* ----- Karte ----- */
+.karte {
+  overflow: hidden;
+  background: var(--karte);
+  border: 1px solid var(--sand);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgb(31 36 32 / 0.12);
+}
+
+.karte-bild {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.karte-inhalt {
+  padding: 1.5rem 1.5rem 2rem;
+}
+
+.karte h2 {
+  margin-top: 0;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.karte h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--braun);
+}
+
+.karte-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--akzent-dunkel);
+}
+
+/* ----- Untertitel und Bilder (mehrere Unterseiten) ----- */
+.untertitel {
+  margin-top: -0.5rem;
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--braun);
+}
+
+.portrait {
+  max-width: 22rem;
+  margin: 1.5rem 0;
+}
+
+/* ========== 5. SEITEN ========== */
+
+/* ----- Startseite ----- */
+body.home {
+  background: url("../img/fluss_von_oben.jpg") center / cover no-repeat fixed;
+}
+
+body.home main {
+  max-width: none;
+  display: grid;
+  align-content: center; /* Titelband vertikal mittig */
+  text-align: center;
+  padding: 0 0 25vh; /* höherer Wert = Titelband weiter oben */
+}
+
+/* Titelband mit Überschrift und Zitat */
+body.home .titelband {
+  padding: 2rem 1rem;
+  background: #f0e6d6a4;
+  color: var(--dunkel);
+  border-block: 3px solid var(--dunkel);
+}
+
+body.home h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+}
+
+body.home .zitat {
+  margin: 0.75rem 0 0;
+}
+
+body.home .zitat blockquote {
+  margin: 0;
+}
+
+body.home .zitat p {
+  margin: 0;
+  font-size: clamp(1.2rem, 3vw, 1.75rem);
+  font-style: italic;
+  color: var(--braun);
+}
+
+body.home .zitat figcaption {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  color: var(--braun);
+}
+
+/* Button mittig unter dem Titelband (Startseite ist ein Grid) */
+body.home .button {
+  justify-self: center;
+}
+
+/* ----- Touren ----- */
+body.touren h1 {
+  margin: 0 0 1rem;
+}
+
+body.touren .infos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.5rem;
+  margin: 0.5rem 0 1.5rem;
+}
+
+body.touren .infos dt {
+  font-weight: 700;
+}
+
+body.touren .infos dd {
+  margin: 0;
+}
+
+body.touren .termine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.touren .termine time {
+  display: grid;
+  justify-items: center;
+  min-width: 6.5rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--dunkel);
+  color: var(--hell);
+  border-radius: 10px;
+  line-height: 1.2;
+}
+
+body.touren .wochentag {
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--akzent);
+}
+
+body.touren .tag {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+body.touren .uhr {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid rgb(240 230 214 / 0.3);
+  font-size: 0.95rem;
+}
+
+/* ========== 6. HANDY (alles bis 640 px Breite) ========== */
+/* Muss am Ende stehen, damit es die Regeln darüber überschreibt */
+@media (max-width: 640px) {
+  .site-header {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .site-header nav {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+  }
+
+  .site-header nav.open {
+    display: flex;
+  }
+
+  .site-header nav a {
+    padding: 0.75rem 0;
+  }
+
+  body.touren .infos {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  body.touren .infos dd {
+    margin-bottom: 0.6rem;
+  }
 }
