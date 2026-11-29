@@ -2,9 +2,9 @@
 1. SCHRIFT          @font-face
 2. FARBEN           :root { Variablen }
 3. GRUNDLAGEN       body, main, h1–h3, img, ul (gilt überall)
-4. KOMPONENTEN      Header, Footer, Button, Karte, Untertitel/Portrait (mehrere Seiten)
+4. KOMPONENTEN      Header, Footer, Button, Karte, Abschnitte, Untertitel/Portrait (mehrere Seiten)
 5. SEITEN           body.home, body.touren, ... (nur eine Seite)
-6. RESPONSIV        @media am Ende (Navigation bis 1100 px, Handy bis 640 px)
+6. RESPONSIV        @media am Ende (Navigation bis 1000 px, Handy bis 640 px, reduzierte Bewegung)
 */
 
 /* ========== 1. SCHRIFT ========== */
@@ -36,6 +36,7 @@
   --akzent: #c8863a;
   --akzent-dunkel: #8a4f1a;
   --karte: #f8f2e8;
+  --radius: 12px;
 }
 
 /* ========== 3. GRUNDLAGEN ========== */
@@ -166,6 +167,7 @@ main ul {
   transform: scaleX(1);
 }
 
+/* Menüpunkt als Button (optional: class="nav-cta" am Link, derzeit ungenutzt) */
 .site-header nav a.nav-cta {
   padding: 0.35rem 1rem;
   border: 2px solid var(--akzent);
@@ -283,7 +285,7 @@ footer {
   overflow: hidden;
   background: var(--karte);
   border: 1px solid var(--sand);
-  border-radius: 12px;
+  border-radius: var(--radius);
   box-shadow: 0 6px 20px rgb(31 36 32 / 0.12);
 }
 
@@ -318,6 +320,59 @@ footer {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--akzent-dunkel);
+}
+
+/* ----- Abschnitte in voller Breite mit wechselnden Hintergründen ----- */
+main.vollbreit {
+  max-width: none;
+  padding: 0;
+}
+
+.abschnitt {
+  padding: 3rem 1rem;
+}
+
+.abschnitt--sand {
+  background: var(--sand);
+}
+
+.abschnitt--dunkel {
+  background: var(--dunkel);
+  color: var(--hell);
+}
+
+.abschnitt--dunkel h2 {
+  color: var(--akzent);
+}
+
+/* Inhalt bleibt auf Lesebreite begrenzt */
+.inhalt {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.inhalt--text {
+  max-width: 45rem;
+}
+
+/* Zwei Spalten, brechen von selbst untereinander um */
+.zweispaltig {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 2rem;
+  align-items: center;
+}
+
+.zweispaltig--oben {
+  align-items: start;
+}
+
+.zweispaltig > img {
+  width: 100%;
+  max-width: 20rem;
+  justify-self: center;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgb(31 36 32 / 0.2);
 }
 
 /* ----- Untertitel und Bilder (mehrere Unterseiten) ----- */
@@ -449,8 +504,8 @@ body.touren .uhr {
 /* ========== 6. RESPONSIV ========== */
 /* Muss am Ende stehen, damit es die Regeln darüber überschreibt */
 
-/* ----- Navigation einklappen (bis 1100 px Breite) ----- */
-@media (max-width: 1100px) {
+/* ----- Navigation einklappen (bis 1000 px Breite) ----- */
+@media (max-width: 1000px) {
   .site-header {
     flex-wrap: wrap;
     padding-block: 0.75rem;
@@ -494,5 +549,22 @@ body.touren .uhr {
 
   body.touren .infos dd {
     margin-bottom: 0.6rem;
+  }
+}
+
+/* ----- Reduzierte Bewegung (Einstellung des Betriebssystems) ----- */
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button span,
+  .site-header nav a,
+  .site-header nav a::after {
+    transition: none;
+  }
+
+  .button:hover,
+  .button:focus-visible,
+  .button:hover span,
+  .button:focus-visible span {
+    transform: none;
   }
 }
