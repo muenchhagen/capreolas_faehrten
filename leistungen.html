@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>capreola</title>
+    <title>Leistungen – capreola</title>
     <link rel="stylesheet" href="css/style.css" />
     <link
       rel="preload"
@@ -20,10 +20,10 @@
       crossorigin
     />
   </head>
-  <body class="home">
+  <body class="leistungen">
     <header class="site-header">
       <a class="logo" href="index.html">
-        <img src="img/Logo_Capreola_hell.svg" alt="capreola" height="48" />
+        <img src="img/Logo_Capreola_hell.svg" alt="" />
         <span>capreola</span>
       </a>
       <button
@@ -44,30 +44,137 @@
       </nav>
     </header>
 
-    <main>
-      <h1>capreola</h1>
+    <main class="vollbreit">
+      <!-- Kopfbild mit Überschrift -->
+      <section class="hero">
+        <img
+          class="hero-bild"
+          src="img/leistungen_hero.jpg"
+          alt=""
+          width="1600"
+          height="900"
+        />
+        <div class="hero-text">
+          <h1>Leistungen</h1>
+        </div>
+      </section>
+
+      <!-- Zitat -->
+      <section class="abschnitt abschnitt--dunkel">
+        <div class="inhalt inhalt--text">
+          <figure class="zitat-gross">
+            <blockquote>
+              <p>
+                „Die Natur spricht ständig zu uns – wir haben nur verlernt
+                zuzuhören.“
+              </p>
+            </blockquote>
+            <figcaption>Tamarack Song</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Einleitung -->
+      <section class="abschnitt">
+        <div class="inhalt inhalt--text">
+          <h2>Touren in die Natur</h2>
+          <p class="einleitung">
+            Fährtenlesen – einfach vermittelt und direkt in der Natur erlebbar.
+            Für alle, die die Sprache von Wildtierspuren lernen möchten.
+          </p>
+          <p>
+            Meine Arbeit verbindet naturschutzfachliches Wissen mit praktischer
+            Erfahrung im Gelände. Es ist mir wichtig, Menschen einen Zugang zur
+            Natur zu ermöglichen, der auf Beobachtung, Achtsamkeit und echtem
+            Erleben basiert.
+          </p>
+        </div>
+      </section>
+
+      <!-- Drei Angebote als anklickbare Karten -->
+      <section class="abschnitt abschnitt--sand">
+        <div class="inhalt angebote">
+          <a class="karte leistung" href="touren.html" aria-labelledby="l1">
+            <img
+              class="karte-bild"
+              src="img/Tour_Gruppe_2.JPG"
+              alt=""
+              width="800"
+              height="450"
+            />
+            <div class="karte-inhalt">
+              <h3 id="l1">Fährtenlesen für Erwachsene</h3>
+              <p>
+                Tagesexkursionen im Sand der Bieselheide – für alle, die die
+                Sprache von Wildtierspuren lernen möchten.
+              </p>
+              <span class="button"
+                >Aktuelle Touren <span aria-hidden="true">→</span></span
+              >
+            </div>
+          </a>
+
+          <a class="karte leistung" href="kontakt.html" aria-labelledby="l2">
+            <img
+              class="karte-bild"
+              src="img/fachperson_01.jpg"
+              alt=""
+              width="800"
+              height="450"
+              style="object-position: center 50%"
+            />
+            <div class="karte-inhalt">
+              <h3 id="l2">Fährtenlesen für Fachpersonen</h3>
+              <p>Fährtenlesen als Methode des Wildtiermonitorings für:</p>
+              <ul>
+                <li>Planungsbüros</li>
+                <li>Fachinstitute</li>
+                <li>Universitäten</li>
+                <li>Umweltverbände</li>
+                <li>Behörden</li>
+                <li>Jagdausübungsberechtigte</li>
+              </ul>
+              <span class="button"
+                >Kontakt aufnehmen <span aria-hidden="true">→</span></span
+              >
+            </div>
+          </a>
+
+          <a class="karte leistung" href="kontakt.html" aria-labelledby="l3">
+            <img
+              class="karte-bild"
+              src="img/faehrtenlesen_05.jpg"
+              alt=""
+              width="800"
+              height="450"
+              style="object-position: center 40%"
+            />
+            <div class="karte-inhalt">
+              <h3 id="l3">Wildtiermonitoring</h3>
+              <p>
+                Fährtenlesen als Methode des Wildtiermonitorings ist
+                wissenschaftlich, nicht-invasiv und kostensparend. Es
+                ermöglicht, das Artenspektrum ganzer Lebensräume zu kartieren,
+                Wildtierkorridore festzustellen und Populationsgrößen zu
+                schätzen.
+              </p>
+              <span class="button"
+                >Kontakt aufnehmen <span aria-hidden="true">→</span></span
+              >
+            </div>
+          </a>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
       <small>&copy; 2026 capreola</small>
-      <small class="credit">
-        Foto von
-        <a
-          href="https://unsplash.com/de/@iamthedave"
-          target="_blank"
-          rel="noopener"
-          >Dave Hoefler</a
-        >
-        auf
-        <a href="https://unsplash.com/de" target="_blank" rel="noopener"
-          >Unsplash</a
-        >
-      </small>
       <nav class="footer-nav" aria-label="Rechtliches">
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
       </nav>
     </footer>
+
     <script src="js/script.js"></script>
   </body>
 </html>
