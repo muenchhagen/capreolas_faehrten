@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kontakt</title>
+    <title>Kontakt – capreola</title>
     <link rel="stylesheet" href="css/style.css" />
     <link
       rel="preload"
@@ -44,24 +44,124 @@
       </nav>
     </header>
 
-    <main>
-      <h1>Pauline Münchhagen</h1>
-      <img
-        src="img/Tour_Gruppe_2.JPG"
-        alt="Kurze Beschreibung des Bildes"
-        width="800"
-        height="533"
-      />
-      <p>E-Mail: pauline.muenchhagen@outlook.de</p>
-      <p>Tel.: +49 152 31902366</p>
+    <main class="vollbreit">
+      <!-- Seitenkopf -->
+      <section class="abschnitt abschnitt--dunkel seitenkopf">
+        <div class="inhalt inhalt--text">
+          <h1>Kontakt</h1>
+          <p class="einleitung">Richten Sie gerne Ihre Anfragen an mich.</p>
+        </div>
+      </section>
+
+      <!-- Kontaktdaten und Bild -->
+      <section class="abschnitt">
+        <div class="inhalt zweispaltig">
+          <div>
+            <h2>Pauline Münchhagen</h2>
+            <ul class="kontaktdaten">
+              <li>
+                <strong>Mail</strong>
+                <a href="mailto:pauline.muenchhagen@outlook.de"
+                  >pauline.muenchhagen@outlook.de</a
+                >
+              </li>
+              <li>
+                <strong>Telefon</strong>
+                <a href="tel:+4915231902366">+49 152 31902366</a>
+              </li>
+            </ul>
+          </div>
+          <img
+            src="img/Kontakt.JPG"
+            alt="Pauline Münchhagen mit einer Tourgruppe im Sand der Bieselheide"
+            width="800"
+            height="533"
+          />
+        </div>
+      </section>
+
+      <!-- Kontaktformular -->
+      <section class="abschnitt abschnitt--sand">
+        <div class="inhalt inhalt--text">
+          <h2>Interessiert an meiner Fährtenlesearbeit?</h2>
+          <!-- TODO: action mit der Adresse des Formular-Dienstes ersetzen -->
+          <form
+            class="karte formular"
+            action="https://formspree.io/f/DEINE_FORM_ID"
+            method="post"
+          >
+            <div>
+              <label for="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <div>
+              <label for="email">E-Mail</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div>
+              <label for="nachricht">Nachricht</label>
+              <textarea id="nachricht" name="nachricht" required></textarea>
+            </div>
+
+            <!-- Spam-Falle: bleibt leer -->
+            <div class="nicht-ausfuellen" aria-hidden="true">
+              <label for="website">Bitte nicht ausfüllen</label>
+              <input
+                type="text"
+                id="website"
+                name="_gotcha"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="einwilligung">
+              <input
+                type="checkbox"
+                id="einwilligung"
+                name="einwilligung"
+                required
+              />
+              <label for="einwilligung">
+                Durch Klicken des „Abschicken“-Buttons stimme ich zu, dass die
+                im Formular eingegebenen personenbezogenen Daten zur Bearbeitung
+                der Anfrage und der personalisierten Beratung verarbeitet
+                werden. Meine Einwilligungen kann ich jederzeit mit Wirkung für
+                die Zukunft postalisch oder per E-Mail widerrufen.
+              </label>
+            </div>
+
+            <p class="hinweis">
+              Es gilt meine
+              <a href="datenschutz.html">Datenschutzerklärung</a>.
+            </p>
+
+            <button class="button" type="submit">
+              Abschicken <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
+      <small>&copy; 2026 capreola</small>
       <nav class="footer-nav" aria-label="Rechtliches">
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
       </nav>
-      <small>&copy; 2026 capreola</small>
     </footer>
 
     <script src="js/script.js"></script>
