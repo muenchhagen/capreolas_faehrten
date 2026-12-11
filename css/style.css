@@ -129,7 +129,7 @@ main ul {
 
 .site-header nav {
   display: flex;
-  gap: clamp(0.9rem, 1.6vw, 1.5rem);
+  gap: clamp(1.25rem, 2.6vw, 2.5rem);
 }
 
 .site-header nav a {
@@ -201,10 +201,9 @@ footer {
 }
 
 .site-footer {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* Logo genau in der Mitte */
   align-items: center;
-  flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
   padding: 0.6rem 2rem;
   background: rgb(74 64 54 / 0.7);
@@ -213,7 +212,43 @@ footer {
   line-height: 1.3;
 }
 
+.site-footer small {
+  grid-column: 1;
+  justify-self: start;
+  font-size: inherit;
+  opacity: 0.8;
+}
+
+/* Foto-Hinweis (nur Startseite): mittig, wo sonst das Logo steht */
+.site-footer .credit {
+  grid-column: 2;
+  justify-self: center;
+}
+
+.footer-logo {
+  grid-column: 2;
+}
+
+.footer-logo img {
+  height: 1.75rem; /* Größe des Logos, hier klein halten */
+  width: auto;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+
+.footer-logo:hover img,
+.footer-logo:focus-visible img {
+  opacity: 1;
+}
+
+/* Auf der Startseite ist das Logo schon oben im Header */
+body.home .footer-logo {
+  display: none;
+}
+
 .footer-nav {
+  grid-column: 3;
+  justify-self: end;
   display: flex;
   gap: 1rem;
 }
@@ -225,15 +260,6 @@ footer {
 
 .site-footer a:hover {
   color: var(--akzent);
-  text-decoration: underline;
-}
-
-.site-footer small {
-  font-size: inherit;
-  opacity: 0.8;
-}
-
-.site-footer .credit a {
   text-decoration: underline;
 }
 
@@ -313,6 +339,10 @@ footer {
   color: var(--braun);
 }
 
+.karte .karte-inhalt > h3:first-child {
+  margin-top: 0;
+}
+
 .karte-label {
   margin: 0 0 0.25rem;
   font-size: 0.95rem;
@@ -353,6 +383,11 @@ main.vollbreit {
 
 .inhalt--text {
   max-width: 45rem;
+}
+
+/* Mehrere Inhalte in einem Abschnitt: Abstand dazwischen */
+.inhalt + .inhalt {
+  margin-top: 2rem;
 }
 
 /* Zwei Spalten, brechen von selbst untereinander um */
@@ -422,7 +457,9 @@ main.vollbreit {
 
 /* ----- Großes Zitat ----- */
 .zitat-gross {
-  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   text-align: center;
 }
 
@@ -432,7 +469,7 @@ main.vollbreit {
 
 .zitat-gross p {
   margin: 0;
-  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
   font-style: italic;
   line-height: 1.3;
 }
@@ -442,10 +479,7 @@ main.vollbreit {
   font-size: 1.1rem;
   letter-spacing: 0.06em;
   color: var(--akzent);
-}
-
-.zitat-gross figcaption::before {
-  content: "— ";
+  text-align: right;
 }
 
 /* ----- Einleitungssatz ----- */
@@ -703,7 +737,8 @@ button.button {
 
 /* ----- Startseite ----- */
 body.home {
-  background: url("../img/fluss_von_oben.jpg") center / cover no-repeat fixed;
+  background: url("../img/HOME_hintergrund_hoch_fluss.jpg") center / cover
+    no-repeat fixed;
 }
 
 body.home main {
@@ -727,7 +762,9 @@ body.home h1 {
 }
 
 body.home .zitat {
-  margin: 0.75rem 0 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.75rem auto 0;
 }
 
 body.home .zitat blockquote {
@@ -745,16 +782,16 @@ body.home .zitat figcaption {
   margin-top: 0.25rem;
   font-size: 1rem;
   color: var(--braun);
+  text-align: right;
 }
 
-/* Button mittig unter dem Titelband (Startseite ist ein Grid) */
 body.home .button {
   justify-self: center;
 }
 
 /* ----- Touren ----- */
-body.touren h1 {
-  margin: 0 0 1rem;
+body.touren .hero-bild {
+  object-position: center 25%;
 }
 
 body.touren .infos {
@@ -784,7 +821,7 @@ body.touren .termine {
 body.touren .termine time {
   display: grid;
   justify-items: center;
-  min-width: 6.5rem;
+  min-width: 8.5rem;
   padding: 0.6rem 0.9rem;
   background: var(--dunkel);
   color: var(--hell);
@@ -810,6 +847,11 @@ body.touren .uhr {
   padding-top: 0.35rem;
   border-top: 1px solid rgb(240 230 214 / 0.3);
   font-size: 0.95rem;
+}
+
+/* ----- Über mich ----- */
+body.faehrtenlesen h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem); /* Wert anpassen */
 }
 
 /* ========== 6. RESPONSIV ========== */
@@ -844,6 +886,13 @@ body.touren .uhr {
 
   .site-header nav a::after {
     bottom: 0.4rem;
+  }
+}
+
+/* ----- Startseite: breites Hintergrundbild am PC ----- */
+@media (min-width: 700px) and (orientation: landscape) {
+  body.home {
+    background-image: url("../img/HOME_hintergrund_breit_fluss.jpg");
   }
 }
 
