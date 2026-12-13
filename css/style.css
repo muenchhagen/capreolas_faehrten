@@ -194,6 +194,11 @@ main ul {
   cursor: pointer;
 }
 
+/* ----- Textlink (Mail, Telefon im Fließtext) ----- */
+.textlink {
+  color: var(--akzent-dunkel);
+}
+
 /* ----- Footer ----- */
 footer {
   padding: 1rem;
@@ -202,7 +207,7 @@ footer {
 
 .site-footer {
   display: grid;
-  grid-template-columns: 1fr auto 1fr; /* Logo genau in der Mitte */
+  grid-template-columns: 1fr auto 1fr; /* Mitte nur für den Foto-Hinweis auf der Startseite */
   align-items: center;
   gap: 0.5rem 1.5rem;
   padding: 0.6rem 2rem;
@@ -219,31 +224,42 @@ footer {
   opacity: 0.8;
 }
 
-/* Foto-Hinweis (nur Startseite): mittig, wo sonst das Logo steht */
+/* Foto-Hinweis (nur Startseite): mittig */
 .site-footer .credit {
   grid-column: 2;
   justify-self: center;
 }
 
-.footer-logo {
-  grid-column: 2;
+/* ----- Logo direkt über dem Footer (nicht im Footer) ----- */
+.logo-leiste {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: var(--dunkel);
 }
 
-.footer-logo img {
-  height: 1.75rem; /* Größe des Logos, hier klein halten */
+/* Variante: Logo im letzten hellen Abschnitt, mit dunklem Logo */
+.logo-unten--dunkel {
+  display: block;
+  width: fit-content;
+  margin: 3rem auto 0;
+}
+
+.logo-unten.logo-unten--dunkel img {
+  opacity: 1;
+  filter: brightness(0.55);
+}
+
+.logo-unten img {
+  height: 3.5rem; /* Größe des Logos */
   width: auto;
   opacity: 0.85;
   transition: opacity 0.2s;
 }
 
-.footer-logo:hover img,
-.footer-logo:focus-visible img {
+.logo-unten:hover img,
+.logo-unten:focus-visible img {
   opacity: 1;
-}
-
-/* Auf der Startseite ist das Logo schon oben im Header */
-body.home .footer-logo {
-  display: none;
 }
 
 .footer-nav {
@@ -375,6 +391,11 @@ main.vollbreit {
   color: var(--akzent);
 }
 
+/* Karten auf dunklem Grund behalten dunklen Text */
+.abschnitt--dunkel .karte {
+  color: var(--text);
+}
+
 /* Inhalt bleibt auf Lesebreite begrenzt */
 .inhalt {
   max-width: 60rem;
@@ -400,6 +421,10 @@ main.vollbreit {
 
 .zweispaltig--oben {
   align-items: start;
+}
+
+.zweispaltig--oben h1 {
+  margin-top: 0;
 }
 
 .zweispaltig > img {
@@ -443,6 +468,11 @@ main.vollbreit {
 .hero-text {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
   width: 100%;
   max-width: 60rem;
   margin: 0 auto;
@@ -455,31 +485,32 @@ main.vollbreit {
   text-shadow: 0 2px 12px rgb(0 0 0 / 0.4);
 }
 
-/* ----- Großes Zitat ----- */
-.zitat-gross {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
+/* ----- Zitat bzw. Satz im Hero (rechts unten, gegenüber der Überschrift) ----- */
+.hero-zitat,
+.hero-satz {
+  max-width: 26rem;
+  margin: 0 0 0.6rem auto;
+  text-align: right;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 0.55);
 }
 
-.zitat-gross blockquote {
+.hero-zitat blockquote {
   margin: 0;
 }
 
-.zitat-gross p {
+.hero-zitat p,
+.hero-satz {
   margin: 0;
-  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
   font-style: italic;
   line-height: 1.3;
 }
 
-.zitat-gross figcaption {
-  margin-top: 0.75rem;
-  font-size: 1.1rem;
+.hero-zitat figcaption {
+  margin-top: 0.4rem;
+  font-size: 1rem;
   letter-spacing: 0.06em;
   color: var(--akzent);
-  text-align: right;
 }
 
 /* ----- Einleitungssatz ----- */
@@ -503,6 +534,10 @@ main.vollbreit {
   transition:
     transform 0.2s,
     box-shadow 0.2s;
+}
+
+.leistung .karte-bild {
+  aspect-ratio: 3 / 2;
 }
 
 .leistung .karte-inhalt {
@@ -620,6 +655,15 @@ main.vollbreit {
 }
 
 /* ----- Kontaktdaten und Formular ----- */
+/* Kontaktdaten als abgesetzte Karte unter dem Seitentitel */
+.kontaktkarte {
+  margin-top: 2rem;
+}
+
+.kontaktkarte h2 {
+  margin-top: 0;
+}
+
 .kontaktdaten {
   margin: 0;
   padding: 0;
@@ -737,7 +781,7 @@ button.button {
 
 /* ----- Startseite ----- */
 body.home {
-  background: url("../img/HOME_hintergrund_hoch_fluss.jpg") center / cover
+  background: url("../img/home_hintergrund_hoch.jpg") center / cover
     no-repeat fixed;
 }
 
@@ -791,7 +835,7 @@ body.home .button {
 
 /* ----- Touren ----- */
 body.touren .hero-bild {
-  object-position: center 25%;
+  object-position: center 35%;
 }
 
 body.touren .infos {
@@ -849,11 +893,6 @@ body.touren .uhr {
   font-size: 0.95rem;
 }
 
-/* ----- Über mich ----- */
-body.faehrtenlesen h1 {
-  font-size: clamp(1.8rem, 4vw, 2.6rem); /* Wert anpassen */
-}
-
 /* ========== 6. RESPONSIV ========== */
 /* Muss am Ende stehen, damit es die Regeln darüber überschreibt */
 
@@ -892,7 +931,7 @@ body.faehrtenlesen h1 {
 /* ----- Startseite: breites Hintergrundbild am PC ----- */
 @media (min-width: 700px) and (orientation: landscape) {
   body.home {
-    background-image: url("../img/HOME_hintergrund_breit_fluss.jpg");
+    background-image: url("../img/home_hintergrund_breit.jpg");
   }
 }
 
@@ -937,5 +976,14 @@ body.faehrtenlesen h1 {
   .bild-hover:hover img,
   .bild-hover:focus-within img {
     transform: none;
+  }
+}
+
+/* ----- Zitat im Hero auf dem Handy: unter der Überschrift, linksbündig ----- */
+@media (max-width: 700px) {
+  .hero-zitat,
+  .hero-satz {
+    margin-left: 0;
+    text-align: left;
   }
 }

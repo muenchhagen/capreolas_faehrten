@@ -45,11 +45,19 @@
     </header>
 
     <main class="vollbreit">
-      <!-- Seitenkopf mit Zitat -->
-      <section class="abschnitt abschnitt--dunkel seitenkopf">
-        <div class="inhalt inhalt--text">
+      <!-- Kopfbild mit Überschrift -->
+      <section class="hero">
+        <img
+          class="hero-bild"
+          src="img/faehrtenlesen_hero.jpg"
+          alt=""
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+        <div class="hero-text">
           <h1>Fährtenlesen</h1>
-          <figure class="zitat-gross">
+          <figure class="hero-zitat">
             <blockquote>
               <p>
                 Wer die Wildnis betritt, entdeckt nicht nur die Natur, sondern
@@ -77,33 +85,32 @@
       <!-- Drei Bilder, Beschriftung erscheint beim Darüberfahren -->
       <section class="abschnitt abschnitt--sand">
         <div class="inhalt bildreihe">
-          <!-- TODO: Bilddateien eintragen (Dateinamen anpassen) -->
           <figure class="bild-hover" tabindex="0">
             <img
-              src="img/FAEHRTENLESEN_KARTE_rotfuchs.jpg"
-              alt=""
-              width="800"
-              height="600"
+              src="img/faehrtenlesen_rotfuchs.jpg"
+              alt="Trittsiegel eines Rotfuchses im Sand"
+              width="1000"
+              height="667"
               loading="lazy"
             />
             <figcaption>Rotfuchs im Sand</figcaption>
           </figure>
           <figure class="bild-hover" tabindex="0">
             <img
-              src="img/FAEHRTENLESEN_KARTE_wildschwein.jpg"
-              alt=""
+              src="img/faehrtenlesen_wildschwein.jpg"
+              alt="Wildschwein-Fährte im Schnee"
               width="800"
-              height="600"
+              height="1067"
               loading="lazy"
             />
             <figcaption>Wildschwein im Schnee</figcaption>
           </figure>
           <figure class="bild-hover" tabindex="0">
             <img
-              src="img/FAEHRTENLESEN_KARTE_stockente.jpg"
-              alt=""
+              src="img/faehrtenlesen_stockente.jpg"
+              alt="Fährte einer Stockente"
               width="800"
-              height="600"
+              height="1067"
               loading="lazy"
             />
             <figcaption>Stockenten-Fährte</figcaption>
@@ -164,18 +171,18 @@
             kostengünstig ist und damit in großer Fläche umgesetzt werden kann.
           </p>
         </div>
+        <a
+          class="logo-unten logo-unten--dunkel"
+          href="index.html"
+          aria-label="capreola – zur Startseite"
+        >
+          <img src="img/logo_capreola_dunkel.svg" alt="" />
+        </a>
       </section>
     </main>
 
     <footer class="site-footer">
       <small>&copy; 2026 capreola</small>
-      <a
-        class="footer-logo"
-        href="index.html"
-        aria-label="capreola – zur Startseite"
-      >
-        <img src="img/Logo_Capreola_hell.svg" alt="" />
-      </a>
       <nav class="footer-nav" aria-label="Rechtliches">
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
