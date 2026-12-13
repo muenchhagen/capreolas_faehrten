@@ -834,6 +834,12 @@ body.home .button {
 }
 
 /* ----- Touren ----- */
+/* ----- Leistungen ----- */
+body.leistungen .hero-bild {
+  object-position: center 45%;
+}
+
+/* ----- Touren (Hero) ----- */
 body.touren .hero-bild {
   object-position: center 35%;
 }
